@@ -1,4 +1,4 @@
-# YouTube Censoring 1.0.2
+# YouTube Censoring 1.0.3
 
 Mute individual English profanity and YouTube censor markers on desktop YouTube watch pages, even when CC is off. Keep preferences local. Require only storage and two static scripts on www.youtube.com to handle native caption traffic, playback and in-site navigation.
 
@@ -27,3 +27,5 @@ In a separate normal-speed audio test, the sampled peak during the middle of the
 The 1.0.1 rename passed `npm run release`, including 21 unit and tooling tests, eight Chromium tests, and the DevTools MCP check. The build is in `dist/` and the installable archive is `artifacts/youtube-censoring-1.0.1.zip`.
 
 The 1.0.2 vocabulary update passed `npm run release`, including 24 unit and tooling tests, eight Chromium scenarios, and the DevTools MCP check. The imported list was compared with the Crunchyroll settings at the referenced commit. The installable archive is `artifacts/youtube-censoring-1.0.2.zip`.
+
+Version 1.0.3 passed `npm ci`, `npm run browser:install`, and `npm run release` on Node.js 26.13.1 and npm 11.20.0. The installable archive is `artifacts/youtube-censoring-1.0.3.zip`.

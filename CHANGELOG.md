@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3
+
+- Enabled installation and release checks on Node.js 26 alongside Node.js 24.
+
 ## 1.0.2
 
 - Imported all 1,161 default terms from Crunchyroll Censoring.

@@ -20,7 +20,7 @@ Connect GitHub to Codex and grant access to this repository. Repository creation
 
 ## 2. Prepare the cloud environment
 
-Ask Codex to prepare Node.js **24**. Confirm that `node --version` reports `v24.x` and that npm is available. The copy-and-paste setup message in [START_HERE.md](../START_HERE.md) covers dependencies, browser preparation, and verification.
+Use Node.js 24 or 26 with npm 11 or later. The `.nvmrc` file defaults to Node.js 24.
 
 Configure the environment's install/setup command to run from the repository root:
 
@@ -86,7 +86,7 @@ Check [RELEASE.md](RELEASE.md) before distributing a build. Cloud task completio
 
 | Failure                              | Resolution                                                                             |
 | ------------------------------------ | -------------------------------------------------------------------------------------- |
-| Node syntax or engine error          | Select Node 24 and rerun installation.                                                 |
+| Node syntax or engine error          | Select Node.js 24 or 26 and rerun installation.                                        |
 | `npm ci` reports a lockfile mismatch | Review the intended dependency change; update and commit its lockfile together.        |
 | Browser executable missing           | Install Chromium with the locked Playwright command above.                             |
 | Missing shared libraries on Linux    | Prepare the environment with Playwright's OS dependencies.                             |

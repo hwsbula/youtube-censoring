@@ -8,7 +8,7 @@ YouTube Censoring is a Chrome 120+ extension for desktop YouTube watch pages. It
 
 For a GitHub build, open the successful run for the commit you want to test and download the **extension-package** artifact. It contains the versioned extension ZIP. [GitHub Actions](https://github.com/hwsbula/youtube-censoring/actions)
 
-1. Extract `artifacts/youtube-censoring-1.0.2.zip` into a permanent folder. If you have the checkout, you can use `dist/` directly.
+1. Extract `artifacts/youtube-censoring-1.0.3.zip` into a permanent folder. If you have the checkout, you can use `dist/` directly.
 2. Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked** and choose the folder containing `manifest.json`.
 3. Reload open YouTube tabs. Pin YouTube Censoring and open a video at `https://www.youtube.com/watch`. Filtering starts automatically once timing is ready.
 
@@ -34,7 +34,7 @@ The censor marker is always checked. Missing or inaccurate captions, dubbed or t
 
 ## Build and verify
 
-Use Node.js 24 and npm 11.
+Use Node.js 24 or 26 with npm 11 or later. The `.nvmrc` file selects Node.js 24 by default. The installed Chrome extension does not require Node.js.
 
 ```sh
 npm ci

@@ -4,7 +4,7 @@ The reusable setup installs the browser, Google's guidance skills, and Chrome De
 
 ## Prepare or restore the environment
 
-Run from the repository root with Node.js 24:
+Run from the repository root with Node.js 24 or 26 and npm 11 or later:
 
 ```bash
 bash scripts/codex-setup.sh

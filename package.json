@@ -1,12 +1,12 @@
 {
   "name": "youtube-censoring",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Word-level profanity filtering for YouTube in Chrome.",
   "private": true,
   "type": "module",
   "license": "UNLICENSED",
   "engines": {
-    "node": ">=24 <25",
+    "node": "^24.0.0 || ^26.0.0",
     "npm": ">=11"
   },
   "packageManager": "npm@11.9.0",

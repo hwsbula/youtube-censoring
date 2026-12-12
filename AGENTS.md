@@ -51,7 +51,7 @@ The project repository is `https://github.com/hwsbula/youtube-censoring.git`. Co
 
 ## Toolchain and commands
 
-- Use Node.js 24 and npm with the committed lockfile; install with `npm ci`.
+- Use Node.js 24 or 26 and npm 11 or later. Install with `npm ci` using the committed lockfile.
 - Keep local TypeScript imports explicitly suffixed `.ts`; keep strict types enabled.
 - `npm run check` runs formatting, lint, types, unit tests, build, and output validation.
 - `npm run test:e2e` runs the built extension in Playwright Chromium; install its browser/OS dependencies through environment setup.

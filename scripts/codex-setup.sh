@@ -2,7 +2,6 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
-node -e 'if (Number(process.versions.node.split(".")[0]) !== 24) { throw new Error("Use Node 24: nvm install && nvm use"); }'
 npm ci
 npm run skills:install
 if command -v codex >/dev/null 2>&1; then
