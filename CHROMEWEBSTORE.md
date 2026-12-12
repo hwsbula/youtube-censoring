@@ -4,7 +4,7 @@
 
 **Short Description:** Mute individual profanities on YouTube using caption word timings. Check coverage and adjust audio buffers.
 
-**Version:** 1.0.1
+**Version:** 1.0.2
 
 **Minimum Chrome Version:** 120
 

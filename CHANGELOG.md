@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- Imported all 1,161 default terms from Crunchyroll Censoring.
+- Matched literal phrases and punctuation variants using the original YouTube caption offsets.
+
 ## 1.0.1
 
 - Renamed the extension and installation ZIP to YouTube Censoring.

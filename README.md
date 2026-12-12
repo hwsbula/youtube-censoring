@@ -8,7 +8,7 @@ YouTube Censoring is a Chrome 120+ extension for desktop YouTube watch pages. It
 
 For a GitHub build, open the successful run for the commit you want to test and download the **extension-package** artifact. It contains the versioned extension ZIP. [GitHub Actions](https://github.com/hwsbula/youtube-censoring/actions)
 
-1. Extract `artifacts/youtube-censoring-1.0.1.zip` into a permanent folder. If you have the checkout, you can use `dist/` directly.
+1. Extract `artifacts/youtube-censoring-1.0.2.zip` into a permanent folder. If you have the checkout, you can use `dist/` directly.
 2. Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked** and choose the folder containing `manifest.json`.
 3. Reload open YouTube tabs. Pin YouTube Censoring and open a video at `https://www.youtube.com/watch`. Filtering starts automatically once timing is ready.
 
@@ -28,7 +28,9 @@ The badge shows **…** while loading, **ON** when word timing is available, **!
 
 **Reset timing** restores all three numeric defaults. Settings persist in this Chrome profile. To carry over your previous settings, replace the files in the same unpacked extension directory and click **Reload** on its existing card. Switching the filter off releases the player's volume.
 
-The built-in list covers common English profanity and variants, including “hell”, “damn”, “fuck”, “shit” and “asshole”. See [the matcher](src/filter/muteLogic.ts) for the exact vocabulary. A word boundary avoids matching “hell” in “hello”. The censor marker is always checked. Missing or inaccurate captions, dubbed or translated content, other languages, browser throttling and ads can affect coverage. No audio transcription runs locally. Shorts, embedded players and live caption streams are outside this build’s verified scope.
+The built-in list contains all 1,161 Crunchyroll Censoring defaults, including mild insults, clinical terms, regional variants, and phrases. Matching requires word boundaries where applicable, so “hell” does not match “hello”. Whole terms with a harmless meaning can still match. [Default vocabulary](src/filter/defaultTerms.ts)
+
+The censor marker is always checked. Missing or inaccurate captions, dubbed or translated content, other languages, browser throttling and ads can affect coverage. No audio transcription runs locally. Shorts, embedded players and live caption streams are outside this build’s verified scope.
 
 ## Build and verify
 

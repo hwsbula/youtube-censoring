@@ -2,7 +2,7 @@
 
 Run `npm run release` from the prepared Node.js 24 checkout. This requires formatting, lint, type checks, automated tests, the built manifest and store-record checks, real Chromium with controlled responses and the DevTools MCP extension lifecycle. The test fixture plays a generated Flite SLT utterance in a video element. It compares Web Audio analyser peaks with filtering on and off. It also checks the playhead at multiple rates. The tests use the actual packaged permissions.
 
-Inspect `artifacts/youtube-censoring-1.0.1.zip` with `unzip -l`. The root must contain the manifest, runtime bundles, popup, CSS and icons only. Verify the checksum from inside `artifacts/` with `sha256sum -c youtube-censoring-1.0.1.zip.sha256`.
+Inspect `artifacts/youtube-censoring-1.0.2.zip` with `unzip -l`. The root must contain the manifest, runtime bundles, popup, CSS and icons only. Verify the checksum from inside `artifacts/` with `sha256sum -c youtube-censoring-1.0.2.zip.sha256`.
 
 ## Live acceptance remains a separate gate
 

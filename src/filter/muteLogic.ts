@@ -1,6 +1,6 @@
 // Adapted from ContentAngel 1.5.5, content/muteLogic.ts.
 import { countCaptionWords } from '../shared/captionWords.ts';
-import { ALWAYS_MUTED_MARKER_SOURCE } from '../shared/config.ts';
+import { findCaptionMatches, type CaptionMatch } from './captionMatcher.ts';
 import type { CaptionEvent, CaptionSegment } from '../shared/types.ts';
 import type { Settings } from '../shared/settings.ts';
 
@@ -16,11 +16,6 @@ export interface Detection {
   segments: CaptionSegment[];
   window: MuteWindow | null;
 }
-
-// Whole words only. The built-in YouTube marker is independent of the lexicon.
-const BLOCKED =
-  /(?<![\p{L}\p{N}_])(?:hell|(?:god)?damn(?:ed|it)?|(?:mother)?fuck(?:s|er[s]?|ed|ing|in)?|bitch(?:es|y|ing)?|whore[s]?|(?:bull|horse|dip|bat|ape|chicken|jack)?shit(?:s|ty|ting|head[s]?)?|piss(?:es|ing|ed)?|crap|ass(?:es|hole[s]?)?|bastard[s]?|dick[s]?|cock[s]?|puss(?:y|ies)|slut[s]?|cunt[s]?)(?![\p{L}\p{N}_])/iu;
-const pattern = new RegExp(ALWAYS_MUTED_MARKER_SOURCE + '|' + BLOCKED.source, 'giu');
 
 /**
  * Margin around a character-position estimate inside a multi-word segment
@@ -84,12 +79,10 @@ function findSegmentForCharIndex(segments: CaptionSegment[], charIdx: number) {
 
 function locate(
   segments: CaptionSegment[],
-  match: RegExpMatchArray,
+  { from, to }: CaptionMatch,
+  word: string,
   settings: Settings,
 ): Detection {
-  const word = match[0],
-    from = match.index!,
-    to = from + word.length;
   const result: Detection = { word, from, to, timing: 'unavailable', segments: [], window: null };
   const first = findSegmentForCharIndex(segments, from);
   const last = findSegmentForCharIndex(segments, to - 1);
@@ -137,8 +130,8 @@ export function generateMuteSchedule(captions: CaptionEvent[], settings: Setting
   for (const caption of captions) {
     const segments =
       caption.segments.map((s) => s.text).join('') === caption.text ? caption.segments : [];
-    for (const match of caption.text.matchAll(pattern)) {
-      const detection = locate(segments, match, settings);
+    for (const match of findCaptionMatches(caption.text)) {
+      const detection = locate(segments, match, caption.text.slice(match.from, match.to), settings);
       detections.push(detection);
       if (detection.window) windows.push(detection.window);
     }
