@@ -1,0 +1,11 @@
+node_modules/
+dist/
+artifacts/
+playwright-report/
+test-results/
+.codex-cache/
+.cache/
+.agents/skills/
+package-lock.json
+*.zip
+*.png

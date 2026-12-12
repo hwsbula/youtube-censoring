@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YouTube Censoring</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="popup.js"></script>
+  </head>
+  <body>
+    <header>
+      <img src="icons/icon-48.png" alt="" width="36" height="36" />
+      <h1>YouTube Censoring</h1>
+      <label class="row master"
+        >Filter
+        <input id="enabled" type="checkbox" role="switch" aria-label="Filter profanity" disabled
+      /></label>
+    </header>
+    <main>
+      <section id="card" aria-live="polite">
+        <div class="row">
+          <span id="dot"></span>
+          <h2 id="status">Checking playback…</h2>
+          <button id="retry" hidden>Retry</button>
+        </div>
+        <p id="summary"></p>
+        <div id="metrics" hidden>
+          <div class="row"><span>Individually timed words</span><strong id="percent"></strong></div>
+          <progress
+            id="coverage"
+            value="0"
+            max="1"
+            aria-label="Individually timed words"
+          ></progress>
+        </div>
+      </section>
+      <section>
+        <div class="row">
+          <h2>Mute timing</h2>
+          <button id="reset" disabled>Reset timing</button>
+        </div>
+        <div class="fields">
+          <label
+            >Before<span
+              ><input id="preMs" type="number" min="0" max="1000" required disabled />ms</span
+            ></label
+          >
+          <label
+            >After<span
+              ><input id="postMs" type="number" min="0" max="1000" required disabled />ms</span
+            ></label
+          >
+          <label
+            >Unknown end<span
+              ><input id="unknownMs" type="number" min="100" max="5000" required disabled />ms</span
+            ></label
+          >
+        </div>
+        <p>Unknown ends are capped at the next caption or the current caption’s end.</p>
+      </section>
+      <section class="option">
+        <label class="row"
+          ><span>Broad estimates</span><input id="coarse" type="checkbox" role="switch" disabled
+        /></label>
+        <p>Allow wider mutes when word timing is missing. This may silence nearby dialogue.</p>
+      </section>
+      <section class="option">
+        <label class="row"
+          ><span>Diagnostics</span><input id="diagnostics" type="checkbox" role="switch" disabled
+        /></label>
+        <p>Show detected words, segment times and playback events in this tab.</p>
+        <div id="log" hidden>
+          <p id="source"></p>
+          <pre id="events" tabindex="0" aria-label="Playback events"></pre>
+          <pre id="detections" tabindex="0" aria-label="Detected matches"></pre>
+        </div>
+      </section>
+      <div id="error" role="alert"></div>
+    </main>
+  </body>
+</html>
