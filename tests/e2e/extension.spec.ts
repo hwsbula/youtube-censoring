@@ -38,16 +38,32 @@ let requests: string[];
 let id: number;
 let prefs: string;
 test.beforeEach(async () => {
-  const path = resolve('dist');
   const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
   context = await chromium.launchPersistentContext('', {
     ...(executablePath ? { executablePath } : { channel: 'chromium' }),
     chromiumSandbox: true,
     headless: true,
-    args: [`--disable-extensions-except=${path}`, `--load-extension=${path}`],
+    ignoreDefaultArgs: ['--disable-extensions'],
+    args: ['--enable-unsafe-extension-debugging'],
   });
-  const worker = context.serviceWorkers()[0] ?? (await context.waitForEvent('serviceworker'));
-  prefs = 'chrome-extension://' + new URL(worker.url()).host + '/popup.html';
+  // Install into the temporary profile through the DevTools pipe. Regular
+  // Chrome builds no longer support the --load-extension launch flag.
+  const browser = context.browser();
+  if (!browser) throw new Error('The test profile has no browser-level DevTools session.');
+  const devtools = await browser.newBrowserCDPSession();
+  const { id: extensionId } = await devtools.send('Extensions.loadUnpacked', {
+    path: resolve('dist'),
+  });
+  await devtools.detach();
+  const extensionUrl = `chrome-extension://${extensionId}/`;
+  const isExtensionWorker = (worker: { url(): string }) => worker.url().startsWith(extensionUrl);
+  const worker =
+    context.serviceWorkers().find(isExtensionWorker) ??
+    (await context.waitForEvent('serviceworker', {
+      predicate: isExtensionWorker,
+      timeout: 10_000,
+    }));
+  prefs = extensionUrl + 'popup.html';
   await worker.evaluate(({ key, value }) => chrome.storage.local.set({ [key]: value }), {
     key: STORAGE_KEY,
     value: { ...DEFAULTS, diagnostics: true },
